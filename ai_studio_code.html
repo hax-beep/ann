@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Year of Us 🤍</title>
+
+    <!-- Google Fonts for that Canva Aesthetic -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- COLOR PALETTE & VARIABLES --- */
+        :root {
+            --bg-color: #FAEDE7;
+            /* Soft creamy blush */
+            --accent-color: #E2A799;
+            /* Dusty rose */
+            --text-dark: #4A3B38;
+            /* Warm dark brown */
+            --text-light: #8A726D;
+            --white: #FFFFFF;
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+        }
+
+        .handwritten {
+            font-family: 'Caveat', cursive;
+            font-size: 2.5rem;
+            color: var(--accent-color);
+        }
+
+        section {
+            padding: 4rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Scroll Reveal Animation Class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- 1. HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        /* Canva Style Arch Image */
+        .arch-frame {
+            width: 260px;
+            height: 350px;
+            background-image: url('sanjana.jpeg');
+            /* [INSERT MAIN PHOTO URL HERE] */
+            background-size: cover;
+            background-position: center;
+            border-radius: 150px 150px 0 0;
+            margin: 2rem 0;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border: 8px solid var(--white);
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .scroll-down {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-10px);
+            }
+
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* --- 2. SCRAPBOOK TIMELINE --- */
+        .scrapbook {
+            text-align: center;
+        }
+
+        .scrapbook-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            margin-top: 3rem;
+            align-items: center;
+        }
+
+        .polaroid {
+            background: var(--white);
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            width: 90%;
+            max-width: 350px;
+            position: relative;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+        }
+
+        .polaroid .caption {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            margin-top: 15px;
+            color: var(--text-dark);
+        }
+
+        /* Tilted photos for a messy scrapbook look */
+        .polaroid:nth-child(odd) {
+            transform: rotate(-4deg);
+        }
+
+        .polaroid:nth-child(even) {
+            transform: rotate(5deg);
+        }
+
+        /* Cute tape detail */
+        .tape {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 100px;
+            height: 30px;
+            background-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- 3. REASONS I LOVE YOU (Aesthetic Grid) --- */
+        .reasons {
+            text-align: center;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        @media (min-width: 600px) {
+            .reasons-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .reason-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            padding: 2rem 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .reason-card:active {
+            transform: scale(0.95);
+        }
+
+        .reason-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- 4. THE LOVE TICKET (Coupon Dispenser) --- */
+        .coupon-section {
+            text-align: center;
+        }
+
+        .ticket {
+            background: var(--white);
+            border: 3px dashed var(--accent-color);
+            border-radius: 15px;
+            padding: 3rem 2rem;
+            margin: 2rem auto;
+            max-width: 400px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(226, 167, 153, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .ticket::before,
+        .ticket::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30px;
+            height: 30px;
+            background: var(--bg-color);
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+
+        .ticket::before {
+            left: -15px;
+            border-right: 3px dashed var(--accent-color);
+        }
+
+        .ticket::after {
+            right: -15px;
+            border-left: 3px dashed var(--accent-color);
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(226, 167, 153, 0.5);
+            margin-top: 1rem;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #c98878;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-10px) rotate(-2deg);
+            }
+
+            75% {
+                transform: translateX(10px) rotate(2deg);
+            }
+        }
+
+        /* --- 5. THE HEARTFELT LETTER --- */
+        .letter-section {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .wax-seal {
+            width: 80px;
+            height: 80px;
+            background: #9B2D2D;
+            /* Deep red wax */
+            border-radius: 50%;
+            margin: 2rem auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 2rem;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3), 0 5px 15px rgba(155, 45, 45, 0.4);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .wax-seal:hover {
+            transform: scale(1.1);
+        }
+
+        .letter-content {
+            background: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 10px;
+            text-align: left;
+            line-height: 1.8;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            margin-top: 2rem;
+            display: none;
+            /* Hidden initially */
+            opacity: 0;
+            transition: opacity 1s ease;
+            position: relative;
+        }
+
+        .letter-content::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid rgba(226, 167, 153, 0.3);
+            pointer-events: none;
+        }
+
+        .letter-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .letter-content .sign-off {
+            font-family: 'Caveat', cursive;
+            font-size: 2.2rem;
+            text-align: right;
+            color: var(--accent-color);
+        }
+
+        /* --- FLOATING AUDIO PLAYER --- */
+        .audio-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--white);
+            border-radius: 50px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            cursor: pointer;
+        }
+
+        .audio-player img {
+            width: 20px;
+            height: 20px;
+            animation: spin 4s linear infinite;
+            animation-play-state: paused;
+            /* Paused initially */
+        }
+
+        .audio-player.playing img {
+            animation-play-state: running;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Audio Player -->
+    <div class="audio-player" id="audioBtn">
+        <!-- A cute little disc icon -->
+        <img src="https://cdn-icons-png.flaticon.com/512/26/26307.png" alt="Music" id="musicIcon">
+        <span style="font-size: 0.8rem; font-weight: 500;">Play Our Song</span>
+        <!-- [INSERT YOUR MP3 LINK HERE. You can upload an mp3 to Google Drive and create a direct link, or use a royalty-free track for testing] -->
+        <audio id="bgMusic" loop>
+            <source src="Pal Pal Dil Ke Paas(KoshalWorld.Com).mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero reveal">
+        <div class="handwritten">To my beautiful girl...</div>
+        <h1>Happy 1st<br>Anniversary</h1>
+        <div class="arch-frame"></div>
+        <p style="color: var(--text-light); max-width: 80%;">365 days of loving you, and this is only the beginning.</p>
+        <div class="scroll-down">Scroll down <br>↓</div>
+    </section>
+
+    <!-- 2. SCRAPBOOK TIMELINE -->
+    <section class="scrapbook reveal">
+        <h2>Our Beautiful Journey</h2>
+        <p style="margin-top: 10px; color: var(--text-light);">A few of my favorite memories.</p>
+
+        <div class="scrapbook-grid">
+
+            <!-- Photo 1 -->
+            <div class="polaroid reveal">
+                <div class="tape"></div>
+                <!-- [INSERT PHOTO 1 URL HERE] -->
+                <img src="home.jpeg" alt="Us">
+                <div class="caption">The day you came at my place for the first time</div>
+            </div>
+
+            <!-- Photo 2 -->
+            <div class="polaroid reveal">
+                <div class="tape"></div>
+                <!-- [INSERT PHOTO 2 URL HERE] -->
+                <img src="ganesh.jpeg" alt="Us">
+                <div class="caption">Those wonderful khetwadi lanes!</div>
+            </div>
+
+            <!-- Photo 3 -->
+            <div class="polaroid reveal">
+                <div class="tape"></div>
+                <!-- [INSERT PHOTO 3 URL HERE] -->
+                <img src="science.jpeg" alt="Us">
+                <div class="caption">Science center heheh :D</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 3. REASONS I LOVE YOU -->
+    <section class="reasons reveal">
+        <div class="handwritten" style="font-size: 2rem;">Just a few reasons</div>
+        <h2>Why I adore you</h2>
+
+        <div class="reasons-grid">
+            <div class="reason-card reveal">
+                <h3>Reason 01</h3>
+                <p>The look you give me like you are about to beat me up. Goodlord, that is scary</p>
+                <!-- [INSERT YOUR TEXT] -->
+            </div>
+            <div class="reason-card reveal">
+                <h3>Reason 02</h3>
+                <p>How you are just like a kidddd. I love that about you</p>
+                <!-- [INSERT YOUR TEXT] -->
+            </div>
+            <div class="reason-card reveal">
+                <h3>Reason 03</h3>
+                <p>Your gorgeous smile. I mean just look at it</p> <!-- [INSERT YOUR TEXT] -->
+            </div>
+            <div class="reason-card reveal">
+                <h3>Reason 04</h3>
+                <p>Because you are my absolute best friend in the whole world.</p> <!-- [INSERT YOUR TEXT] -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. LOVE TICKET DISPENSER -->
+    <section class="coupon-section reveal">
+        <h2>A Little Something Extra</h2>
+        <p style="margin-top: 10px; color: var(--text-light);">Tap the button to pull a surprise ticket.</p>
+
+        <div class="ticket" id="ticketCard">
+            <div class="handwritten" style="font-size: 1.8rem; margin-bottom: 10px;">Admit One</div>
+            <h3 id="ticketText" style="font-size: 1.5rem;">[Tap button to draw]</h3>
+        </div>
+
+        <button class="btn" onclick="drawCoupon()">Draw a Ticket 🤍</button>
+    </section>
+
+    <!-- 5. THE HEARTFELT LETTER -->
+    <section class="letter-section reveal">
+        <h2>My Letter to You</h2>
+        <p style="margin-top: 10px; color: var(--text-light);">Tap the wax seal to open.</p>
+
+        <div class="wax-seal" onclick="openLetter()">
+            ♡
+        </div>
+
+        <div class="letter-content" id="letterContent">
+            <!-- [INSERT YOUR LETTER TEXT HERE] -->
+            <p>My Dearest Sanjana,</p>
+            <p>We made it babe. I can't believe it has been a year, feels like just yesterday and yet it feels like I've
+                known you my entire life</p>
+            <p>This past year has been the best year of my life dudu, purely because you were in it. You taught me so
+                much about myself, about you, about what love is and how things should be. I have someone who loves me
+                more than she loves herself. And you have someone who will love you and choose you every time and will
+                always keep you before himself. Isn't this the best thing ever, isn't this what humans live for. And
+                we're living it. </p>
+            <p>Thanks for making me the luckiest guy on the planet sanjana. I'll forever be grateful to have you. I
+                swear to love you eternally, but perhaps even that won't be enough. With you I have discovered a love
+                deeper than I thought is even possible. I promise to stay by your side forever darling, kuch nahi hone
+                dunga tujhe. I love how you go about life despite everything you've faced and despite all you've been
+                through.</p>
+            <p>Who would have thought a random dm on Instagram would turn out to be this 🥺 I'm so so so thankful it
+                did. I promise to grow with you, face issues and challenges head-on and never giving up. </p>
+            <p>You mean so much to me baccha. I'll love you with everything I have to offer. I'll choose you everyday
+                for all the days of my life.</p>
+            <p>I love you so much ❤️</p>
+            <div class="sign-off">Forever yours,<br>Dhairya</div>
+        </div>
+    </section>
+
+
+    <!-- --- JAVASCRIPT --- -->
+    <script>
+        // 1. Scroll Reveal Animation Logic
+        // This makes elements smoothly fade up as you scroll down
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 }); // Triggers when 15% of the element is visible
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+
+        // 2. Coupon / Ticket Dispenser Logic
+        // [ADD YOUR OWN COUPONS TO THIS LIST]
+        const coupons = [
+            "Good for: One 30-minute back massage",
+            "Good for: An order of chocolates!",
+            "Good for: Kisses whenever you want"
+        ];
+
+        function drawCoupon() {
+            const ticket = document.getElementById('ticketCard');
+            const ticketText = document.getElementById('ticketText');
+
+            // Add shake animation
+            ticket.classList.remove('shake');
+            void ticket.offsetWidth; // Trigger reflow
+            ticket.classList.add('shake');
+
+            // Wait for shake to finish, then change text
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * coupons.length);
+                ticketText.innerText = coupons[randomIndex];
+            }, 200); // 200ms matches halfway through the shake animation
+        }
+
+
+        // 3. Wax Seal Letter Logic
+        function openLetter() {
+            const letter = document.getElementById('letterContent');
+            const seal = document.querySelector('.wax-seal');
+
+            if (letter.style.display === 'block') {
+                letter.style.opacity = '0';
+                setTimeout(() => letter.style.display = 'none', 500);
+            } else {
+                letter.style.display = 'block';
+                // Small delay to allow display:block to apply before animating opacity
+                setTimeout(() => letter.style.opacity = '1', 50);
+                seal.style.transform = 'scale(0.8)';
+                seal.style.opacity = '0.5';
+            }
+        }
+
+
+        // 4. Audio Player Logic
+        const audioBtn = document.getElementById('audioBtn');
+        const bgMusic = document.getElementById('bgMusic');
+        const btnText = audioBtn.querySelector('span');
+
+        audioBtn.addEventListener('click', () => {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                audioBtn.classList.add('playing');
+                btnText.innerText = 'Pause Song';
+            } else {
+                bgMusic.pause();
+                audioBtn.classList.remove('playing');
+                btnText.innerText = 'Play Our Song';
+            }
+        });
+
+        // Trigger initial reveal for items already in viewport on load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.reveal').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight) {
+                    el.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
